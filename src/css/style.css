@@ -3,8 +3,8 @@
 /* base */
 
 /* components */
-@import "./header.css";
-@import "./footer.css";
+@import "./components/header.css";
+@import "./components/footer.css";
 
 /* pages */
 @import "./pages/about.css";
