@@ -1,3 +1,16 @@
+/* style.css — збирає ВСЕ */
+
+/* base */
+
+/* components */
+@import "./header.css";
+@import "./footer.css";
+
+/* pages */
+@import "./pages/about.css";
+@import "./pages/contact.css";
+
+/* Скидання стилів та базові налаштування */
 * {
 	margin: 0;
 	padding: 0;
@@ -11,7 +24,29 @@ body {
 	line-height: 1.5;
 }
 
-main#content {
+a {
+	color: #333;
+	text-decoration: none;
+}
+
+ul {
+	list-style: none;
+	padding-left: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	color: #222;
+	margin-bottom: 16px;
+}
+
+p {
+	margin-bottom: 12px;
+}
+
+main {
 	max-width: 1000px;
 	margin: 20px auto;
 	padding: 0 20px;

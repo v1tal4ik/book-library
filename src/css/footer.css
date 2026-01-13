@@ -42,15 +42,3 @@
 	font-size: 14px;
 	color: #666;
 }
-
-@media (max-width: 768px) {
-	.footer-container {
-		padding: 0 12px;
-	}
-}
-
-@media (max-width: 375px) {
-	.feedback-form textarea {
-		height: 80px;
-	}
-}

@@ -1,0 +1,25 @@
+.contact-page {
+	background-color: #ffffff;
+	padding: 32px;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.contact-page h1 {
+	font-size: 32px;
+	margin-bottom: 24px;
+}
+
+.contact-page p {
+	font-size: 16px;
+	margin-bottom: 16px;
+}
+
+.contact-page ul {
+	margin-top: 12px;
+}
+
+.contact-page ul li {
+	margin-bottom: 8px;
+	font-size: 16px;
+}

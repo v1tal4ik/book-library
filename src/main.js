@@ -1,26 +1,35 @@
-const burgerBtn = document.querySelector(".burger-btn");
-const nav = document.querySelector(".nav");
-const navClose = document.querySelector(".nav-close");
+// Header
+fetch("./partials/header.html")
+	.then((res) => res.text())
+	.then((html) => {
+		document.getElementById("header").innerHTML = html;
+		initBurgerMenu();
+	});
 
-// Відкриваємо/закриваємо меню
-burgerBtn.addEventListener("click", () => {
-	nav.classList.toggle("show");
-});
+// Footer
+fetch("./partials/footer.html")
+	.then((res) => res.text())
+	.then((html) => {
+		document.getElementById("footer").innerHTML = html;
+	});
 
-// Закриваємо при кліку на хрестик
-navClose.addEventListener("click", () => {
-	nav.classList.remove("show");
-});
+// Burger menu
+function initBurgerMenu() {
+	const burgerBtn = document.querySelector(".burger-btn");
+	const nav = document.querySelector(".nav");
+	const navClose = document.querySelector(".nav-close");
 
-// Закриваємо при кліку на посилання
-nav.querySelectorAll("span").forEach((link) => {
-	link.addEventListener("click", () => {
+	burgerBtn?.addEventListener("click", () => {
+		nav.classList.add("show");
+	});
+
+	navClose?.addEventListener("click", () => {
 		nav.classList.remove("show");
 	});
-});
 
-/* Пояснення:
-- Клас .show показує або ховає меню.
-- JS контролює всі події: клік на бургер, клік на хрестик, клік на посилання.
-- Це гнучкіше і легше розширювати, ніж через CSS чекбокс.
-*/
+	nav?.addEventListener("click", (e) => {
+		if (e.target.tagName === "A") {
+			nav.classList.remove("show");
+		}
+	});
+}
