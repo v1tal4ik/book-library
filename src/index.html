@@ -4,25 +4,31 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Book Project</title>
-		<!-- Підключення стилів -->
-		<!-- * Один CSS-файл у index.html -->
+
+		<!-- Один CSS-файл на сторінку -->
 		<link rel="stylesheet" href="./css/style.css" />
 	</head>
 
 	<body>
-		<!-- Header -->
-		<div id="header"></div>
+		<!-- Header (підвантажується динамічно) -->
+		<header id="header"></header>
 
-		<!-- Унікальний контент сторінки -->
 		<main class="page-content">
-			<h1>Мої книги</h1>
-			<p>Список усіх книг користувача</p>
+			<h1 class="page-title">Мої книги</h1>
+
+			<section class="categories-section">
+				<h2 class="section-title">Категорії</h2>
+				<ul id="categories-list" class="categories-list"></ul>
+			</section>
+
+			<section class="books-section">
+				<ul id="books-list" class="books-list"></ul>
+			</section>
 		</main>
 
-		<!-- Footer -->
-		<div id="footer"></div>
+		<!-- Footer (підвантажується динамічно) -->
+		<footer id="footer"></footer>
 
-		<!-- Підключення JS -->
 		<script type="module" src="./main.js"></script>
 	</body>
 </html>

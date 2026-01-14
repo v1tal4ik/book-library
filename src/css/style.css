@@ -5,10 +5,18 @@
 /* components */
 @import "./components/header.css";
 @import "./components/footer.css";
+@import "./components/books.css";
+@import "./components/categories.css";
 
 /* pages */
 @import "./pages/about.css";
 @import "./pages/contact.css";
+
+/*- style.css — глобальний файл для всіх сторінок.
+- header.css і footer.css — окремо для повторюваних елементів.
+- pages/about.css, pages/contact.css — специфічні стилі для цих сторінок.
+- Підключення через @import всередині style.css дозволяє мати один файл на сторінці, але розділений логічно.
+*/
 
 /* Скидання стилів та базові налаштування */
 * {
