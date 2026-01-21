@@ -5,6 +5,7 @@
 /* components */
 @import "./components/header.css";
 @import "./components/footer.css";
+@import "./components/modal.css";
 @import "./components/books.css";
 @import "./components/categories.css";
 

@@ -39,6 +39,6 @@ export function initCategoriesHandler(categoriesContainer, booksContainer) {
 		const filteredBooks = filterBooks(homeState.books, category);
 
 		// Перерендерюємо DOM
-		renderBooks(filteredBooks, booksContainer);
+		renderBooks(filteredBooks, booksContainer, false);
 	});
 }

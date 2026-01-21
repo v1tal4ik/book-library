@@ -11,6 +11,9 @@ import { getCategories } from "./service/get-categories";
 import { renderBooks } from "./render/books-render";
 import { renderCategories } from "./render/categories-render";
 
+import { initModal } from "./handlers/modal-handler";
+
+import { initBookDetailsHandler } from "./handlers/book-details-handler";
 import { initCategoriesHandler } from "./handlers/categories-handler";
 
 // Header;
@@ -29,6 +32,24 @@ fetch("./partials/footer.html")
 		const container = document.getElementById("footer");
 		container.innerHTML = html;
 	});
+
+// Modal
+fetch("./partials/modal.html")
+	.then((res) => res.text())
+	.then((html) => {
+		document.body.insertAdjacentHTML("beforeend", html);
+
+		// ❗ КРИТИЧНО ВАЖЛИВО
+		// Ініціалізація ТІЛЬКИ після вставки HTML
+		initModal();
+	});
+
+/*
+Чому це важливо:
+- modal.html НЕ існує в DOM на старті
+- querySelector раніше → null
+- ініціалізація після fetch → гарантовано працює
+*/
 
 function initBurgerMenu() {
 	const burgerBtn = document.querySelector(".burger-btn");
@@ -66,13 +87,16 @@ async function initHomePage() {
 
 		homeState.books = normalizeBooks(partBooks);
 
-		renderBooks(homeState.books, booksList);
+		renderBooks(homeState.books, booksList, false);
 
 		const categories = getCategories(homeState.books);
 		renderCategories(categories, categoriesList);
 
 		// Підключаємо обробку кліку по категоріях
 		initCategoriesHandler(categoriesList, booksList);
+
+		// Підключаємо обробку кліку по кнопці всередині book
+		initBookDetailsHandler(homeState.books);
 	} catch (error) {
 		console.log(error);
 		showError("Не вдалося завантажити список книг");
@@ -80,6 +104,11 @@ async function initHomePage() {
 }
 
 initHomePage();
+
+document.addEventListener("favorites-updated", () => {
+	// головна сторінка оновлює список книг, щоб індикатор favorite був актуальни
+	renderBooks(homeState.books, booksList, false);
+});
 
 /*
 Пояснення:
