@@ -16,7 +16,7 @@ export function renderBooks(books, container, hideModalBtn = true) {
 		  ${hideModalBtn ? "" : `<button class='open-details-btn' data-id=${book.id}>Open details</button>`}
 		  
         </li>
-      `,
+      `
 		)
 		.join("");
 
